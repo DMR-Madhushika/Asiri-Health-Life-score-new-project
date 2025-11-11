@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import Logo from '../assets/asiri-logo.png';
-import { registerUser } from '../services/userService';
+import { registerUser} from '../services/userService';
 import type {User} from "../types/User.ts";
 
 const Welcome = () => {
@@ -152,6 +152,7 @@ const Welcome = () => {
 
         try {
             await registerUser(newUser);
+            //await sendLoginEmail(newUser); // Send email on successful login/registration
 
             // ✅ LOCAL STORAGE එකට SAVE කරන්න
             const userData = {
